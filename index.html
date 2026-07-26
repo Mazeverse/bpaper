@@ -11,6 +11,7 @@
   <title>BPaper | Beige Newspaper Photo Maker</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9dfcf'/%3E%3Ctext x='32' y='42' font-size='31' text-anchor='middle' font-family='Georgia' fill='%232b2721'%3EBP%3C/text%3E%3C/svg%3E" />
   <link rel="stylesheet" href="./styles.css" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5877272662464948" crossorigin="anonymous"></script>
 </head>
 <body>
   <header class="site-header">
@@ -33,7 +34,12 @@
 
     <div class="ad-slot" aria-label="상단 광고 영역">
       <span>ADVERTISEMENT</span>
-      <!-- AdSense 코드는 README 안내에 따라 이 영역에 삽입하세요. -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-5877272662464948"
+           data-ad-slot="8255719334"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
     </div>
 
     <section class="workspace">
@@ -109,13 +115,19 @@
           </label>
         </div>
 
-        <label class="switch-row">
-          <span>
-            <strong>흑백 신문 효과</strong>
-            <small>사진을 흑백 인쇄물처럼 표현합니다.</small>
-          </span>
-          <input id="grayscale" type="checkbox" checked />
-        </label>
+        <fieldset class="tone-picker">
+          <legend>사진 색상</legend>
+          <div class="tone-options">
+            <label>
+              <input type="radio" name="photoTone" value="color" />
+              <span><strong>컬러</strong><small>원본 색감을 살려 표현</small></span>
+            </label>
+            <label>
+              <input type="radio" name="photoTone" value="bw" checked />
+              <span><strong>흑백</strong><small>신문 인쇄물처럼 표현</small></span>
+            </label>
+          </div>
+        </fieldset>
 
         <div class="button-row">
           <button id="downloadBtn" class="primary" type="button">PNG 저장</button>
@@ -147,7 +159,12 @@
 
     <div class="ad-slot bottom" aria-label="하단 광고 영역">
       <span>ADVERTISEMENT</span>
-      <!-- AdSense 코드는 README 안내에 따라 이 영역에 삽입하세요. -->
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-5877272662464948"
+           data-ad-slot="8255719334"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
     </div>
   </main>
 
@@ -156,6 +173,11 @@
     <span>Turn your photos into newspaper memories.</span>
   </footer>
 
+  <script>
+    document.querySelectorAll('.adsbygoogle').forEach(() => {
+      try { (adsbygoogle = window.adsbygoogle || []).push({}); } catch (e) {}
+    });
+  </script>
   <script src="./app.js"></script>
 </body>
 </html>

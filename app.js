@@ -12,9 +12,11 @@ const controls = {
   locationText: $("locationText"),
   caption: $("caption"),
   brightness: $("brightness"),
-  grain: $("grain"),
-  grayscale: $("grayscale")
+  grain: $("grain")
 };
+
+const toneInputs = [...document.querySelectorAll('input[name="photoTone"]')];
+const getPhotoTone = () => document.querySelector('input[name="photoTone"]:checked')?.value || "bw";
 
 let uploadedImage = null;
 let renderTimer = null;
@@ -28,7 +30,7 @@ const defaults = {
   caption: "평범한 하루도 시간이 지나면 오래 기억하고 싶은 한 장면이 됩니다.",
   brightness: "100",
   grain: "18",
-  grayscale: true
+  photoTone: "bw"
 };
 
 const today = new Date();
@@ -44,6 +46,7 @@ Object.values(controls).forEach((el) => {
   el.addEventListener("input", scheduleRender);
   el.addEventListener("change", scheduleRender);
 });
+toneInputs.forEach((el) => el.addEventListener("change", scheduleRender));
 
 controls.brightness.addEventListener("input", () => $("brightnessValue").textContent = controls.brightness.value);
 controls.grain.addEventListener("input", () => $("grainValue").textContent = controls.grain.value);
@@ -172,7 +175,10 @@ function drawImageCover(x, y, w, h) {
   else { sh = uploadedImage.width/tr; sy=(uploadedImage.height-sh)/2; }
 
   ctx.save();
-  ctx.filter = `${controls.grayscale.checked ? "grayscale(1) contrast(1.12) sepia(.10)" : "sepia(.08)"} brightness(${controls.brightness.value}%)`;
+  const toneFilter = getPhotoTone() === "bw"
+    ? "grayscale(1) contrast(1.12) sepia(.10)"
+    : "saturate(1.03) contrast(1.02)";
+  ctx.filter = `${toneFilter} brightness(${controls.brightness.value}%)`;
   ctx.drawImage(uploadedImage,sx,sy,sw,sh,x,y,w,h);
   ctx.filter = "none";
   ctx.globalCompositeOperation = "multiply";
@@ -345,8 +351,12 @@ $("shareBtn").addEventListener("click", async () => {
 
 $("resetBtn").addEventListener("click", () => {
   Object.entries(defaults).forEach(([key,val]) => {
-    if (key === "grayscale") controls[key].checked = val;
-    else controls[key].value = val;
+    if (key === "photoTone") {
+      const tone = document.querySelector(`input[name="photoTone"][value="${val}"]`);
+      if (tone) tone.checked = true;
+    } else {
+      controls[key].value = val;
+    }
   });
   controls.dateText.value = today.toLocaleDateString("en-CA").replaceAll("-", ".");
   uploadedImage = null;
