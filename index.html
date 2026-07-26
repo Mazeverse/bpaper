@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#e9dfcf" />
+  <meta name="description" content="사진을 따뜻한 베이지 신문 한 장면처럼 만들어 저장하는 무료 웹앱 BPaper." />
+  <meta property="og:title" content="BPaper - Beige Newspaper Photo Maker" />
+  <meta property="og:description" content="Turn your photos into warm newspaper memories." />
+  <meta property="og:type" content="website" />
+  <title>BPaper | Beige Newspaper Photo Maker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23e9dfcf'/%3E%3Ctext x='32' y='42' font-size='31' text-anchor='middle' font-family='Georgia' fill='%232b2721'%3EBP%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="./" aria-label="BPaper 홈">
+      <span class="brand-mark">BP</span>
+      <span>
+        <strong>BPaper</strong>
+        <small>Beige Paper Studio</small>
+      </span>
+    </a>
+    <span class="tagline">Photo to newspaper</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">BEIGE NEWSPAPER MAKER</p>
+      <h1>오늘의 사진을<br><em>신문 한 장면</em>으로.</h1>
+      <p>사진을 고르고 문구를 입력하면 따뜻한 베이지 신문 이미지로 바로 저장됩니다.</p>
+    </section>
+
+    <div class="ad-slot" aria-label="상단 광고 영역">
+      <span>ADVERTISEMENT</span>
+      <!-- AdSense 코드는 README 안내에 따라 이 영역에 삽입하세요. -->
+    </div>
+
+    <section class="workspace">
+      <aside class="panel controls">
+        <div class="step">
+          <span class="step-number">01</span>
+          <div>
+            <h2>사진 선택</h2>
+            <p>JPG, PNG, HEIC는 브라우저 지원 범위에서 사용할 수 있습니다.</p>
+          </div>
+        </div>
+
+        <label class="upload-box" for="photoInput">
+          <input id="photoInput" type="file" accept="image/*" />
+          <span class="upload-icon">＋</span>
+          <strong>사진 불러오기</strong>
+          <small>터치하거나 파일을 끌어다 놓으세요</small>
+        </label>
+
+        <div class="field-grid">
+          <label>
+            <span>스타일</span>
+            <select id="layout">
+              <option value="classic">Classic Daily</option>
+              <option value="korean">Korean Edition</option>
+              <option value="modern">Modern Note</option>
+            </select>
+          </label>
+          <label>
+            <span>이미지 비율</span>
+            <select id="ratio">
+              <option value="portrait">인스타 세로 4:5</option>
+              <option value="square">정사각형 1:1</option>
+              <option value="story">스토리 9:16</option>
+            </select>
+          </label>
+        </div>
+
+        <label>
+          <span>신문 이름</span>
+          <input id="paperName" maxlength="28" value="BEIGE PAPER" />
+        </label>
+
+        <label>
+          <span>메인 제목</span>
+          <input id="headline" maxlength="54" value="A Quiet Summer Afternoon" />
+        </label>
+
+        <div class="field-grid">
+          <label>
+            <span>날짜</span>
+            <input id="dateText" maxlength="24" />
+          </label>
+          <label>
+            <span>장소</span>
+            <input id="locationText" maxlength="18" value="Daegu" />
+          </label>
+        </div>
+
+        <label>
+          <span>짧은 기사 문구</span>
+          <textarea id="caption" maxlength="170" rows="4">평범한 하루도 시간이 지나면 오래 기억하고 싶은 한 장면이 됩니다.</textarea>
+        </label>
+
+        <div class="range-row">
+          <label>
+            <span>사진 밝기 <b id="brightnessValue">100</b></span>
+            <input id="brightness" type="range" min="70" max="130" value="100" />
+          </label>
+          <label>
+            <span>신문 질감 <b id="grainValue">18</b></span>
+            <input id="grain" type="range" min="0" max="35" value="18" />
+          </label>
+        </div>
+
+        <label class="switch-row">
+          <span>
+            <strong>흑백 신문 효과</strong>
+            <small>사진을 흑백 인쇄물처럼 표현합니다.</small>
+          </span>
+          <input id="grayscale" type="checkbox" checked />
+        </label>
+
+        <div class="button-row">
+          <button id="downloadBtn" class="primary" type="button">PNG 저장</button>
+          <button id="shareBtn" class="secondary" type="button">공유</button>
+        </div>
+        <p id="status" class="status" role="status"></p>
+      </aside>
+
+      <section class="preview-area">
+        <div class="preview-head">
+          <div>
+            <span>LIVE PREVIEW</span>
+            <strong>완성 이미지 미리보기</strong>
+          </div>
+          <button id="resetBtn" type="button">초기화</button>
+        </div>
+        <div class="canvas-shell">
+          <canvas id="newspaperCanvas" width="1080" height="1350"></canvas>
+        </div>
+        <p class="save-tip">휴대폰에서는 <b>공유</b> 버튼을 누른 뒤 ‘이미지 저장’을 선택하면 갤러리에 넣기 편합니다.</p>
+      </section>
+    </section>
+
+    <section class="features">
+      <article><b>01</b><h3>베이지 종이 감성</h3><p>차갑지 않은 아이보리와 미세한 종이 질감으로 따뜻하게 표현합니다.</p></article>
+      <article><b>02</b><h3>인스타 최적 비율</h3><p>4:5, 1:1, 9:16 비율을 골라 피드와 스토리에 바로 사용할 수 있습니다.</p></article>
+      <article><b>03</b><h3>브라우저 안에서 처리</h3><p>사진은 서버에 업로드하지 않고 현재 기기에서만 편집됩니다.</p></article>
+    </section>
+
+    <div class="ad-slot bottom" aria-label="하단 광고 영역">
+      <span>ADVERTISEMENT</span>
+      <!-- AdSense 코드는 README 안내에 따라 이 영역에 삽입하세요. -->
+    </div>
+  </main>
+
+  <footer>
+    <strong>BPaper</strong>
+    <span>Turn your photos into newspaper memories.</span>
+  </footer>
+
+  <script src="./app.js"></script>
+</body>
+</html>
